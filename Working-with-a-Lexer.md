@@ -24,4 +24,8 @@ String input = "123";
 Token token = lexer.tokenize(input);
 ```
 
-Calling `tokenize` will, by default, attempt to consume the entire string using the tokens specified for the Lexer. If it is unable to, it will error. 
+Calling `tokenize` will, by default, attempt to consume the entire string using the tokens specified for the Lexer. If it is unable to, it will error.
+
+The Token returned by this method will be the root node of the token tree, whose leaf nodes will collectively match the entire input. Processing a Token tree raw is one option, but there are a variety of tools which make it much easier.
+
+To learn more, read on about [Working with Tokens](https://github.com/Redempt/RedLex/wiki/Working-with-Tokens)
