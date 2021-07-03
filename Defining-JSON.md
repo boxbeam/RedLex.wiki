@@ -64,3 +64,5 @@ null ::= "null"
 ```
 
 It's dense, but we've defined the entire JSON format in just 11 lines.
+
+To learn more, read on about [Working with a Lexer](https://github.com/Redempt/RedLex/wiki/Working-with-a-Lexer).
