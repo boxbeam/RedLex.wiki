@@ -50,7 +50,14 @@ The last type of basic token is the End of File token, which matches the end of 
 ```
 end ::= <eof>
 ```
-
 Here, the `end` token will only match the end of the input string.
+
+## Comments
+Any line starting with `#` will be entirely ignored. Example:
+
+```
+# This is a comment!
+name ::= "name"
+```
 
 This concludes the introduction to the basic token types, read on about [Combining Tokens](https://github.com/Redempt/RedLex/wiki/Combining-Tokens) to learn more.
