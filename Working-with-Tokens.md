@@ -73,7 +73,7 @@ First, we can start by defining a method that will extract the meaningful data f
 
 We can simply switch on the name of the token's type. In this case, our integers are simply called `integer`. We can get the string value of a token using `getValue()`, so we can now easily convert it to an int using Integer.parseInt.
 
-Next, let's handle lists, which are also really easy:
+Next, let's handle lists:
 
 ```java
             case "list":
