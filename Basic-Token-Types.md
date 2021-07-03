@@ -53,4 +53,4 @@ end ::= <eof>
 
 Here, the `end` token will only match the end of the input string.
 
-This concludes the introduction to the basic token types, read on about Combining Tokens to learn more.
+This concludes the introduction to the basic token types, read on about [Combining Tokens](https://github.com/Redempt/RedLex/wiki/Combining-Tokens) to learn more.
