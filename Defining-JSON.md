@@ -3,7 +3,7 @@ JSON is a very common, and relatively simple, format. In this page, we will defi
 We can use our string, integer, and decimal definitions from before:
 
 ```
-string ::= "\"" ("\\" [^] | [^"])+ "\""
+string ::= "\"" ("\\" [^] | [^"])* "\""
 integer ::= [0-9]+
 decimal ::= [0-9]+ "." [0-9]+
 ```
@@ -53,7 +53,7 @@ And we're done! The entire file looks like this:
 root ::= object
 sep ::= [ \t\n]*
 object ::= boolean | null | string | decimal | integer | map | list
-string ::= "\"" ("\\" [^] | [^"])+ "\""
+string ::= "\"" ("\\" [^] | [^"])* "\""
 integer ::= [0-9]+
 decimal ::= [0-9]+ "." [0-9]+
 boolean ::= "true" | "false"
