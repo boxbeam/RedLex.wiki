@@ -66,3 +66,5 @@ word ::= ([a-z] | [A-Z])+
 ```
 
 This defines `word` as any number of lowercase or uppercase characters, using only one line.
+
+To learn more, read on about [Defining Common Structures](https://github.com/Redempt/RedLex/wiki/Defining-Common-Structures)
