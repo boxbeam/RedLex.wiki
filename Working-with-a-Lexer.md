@@ -1,0 +1,20 @@
+Once you have defined your format in a bnf file, you're ready to create your Lexer. However, there are a few things to note first.
+
+For a Lexer to work, you must first ensure your bnf file has a token called `root`. This token is used to process an entire input, and if it's not present, the Lexer doesn't know what to do.
+
+Additionally, you must avoid using undefined tokens or unconditional self-reference. In some cases, exceptions will be thrown, but in general, it may just cause the lexer to hang or error strangely. Things like this should be avoided:
+
+`root ::= root`
+
+`word ::= word "word"`
+
+`letter ::= letter | [a-z]`
+
+Now that we've cleared that up, time to create your Lexer! You can do it as simply as this:
+
+```
+Path pathToBNF = Paths.get("myFile.bnf");
+Lexer lexer = BNFParser.createLexer(pathToBNF);
+```
+
+! WIP !
