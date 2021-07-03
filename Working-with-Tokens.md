@@ -6,7 +6,7 @@ The easiest way to visualize the structure of a Token is to print it. Printing a
 root ::= object
 sep ::= [ \t\n]*
 object ::= boolean | null | string | decimal | integer | map | list
-string ::= "\"" ("\\" [^] | [^"])+ "\""
+string ::= "\"" ("\\" [^] | [^"])* "\""
 integer ::= [0-9]+
 decimal ::= [0-9]+ "." [0-9]+
 boolean ::= "true" | "false"
@@ -96,7 +96,7 @@ string ["abc\"def"]
 These are about what you'd expect, but we have a bit of an issue. You can cut off the first and last character to get only the string contents, but you still need to handle escape sequences. To fix this, we're going to go back to our BNF and change the definition of a string:
 
 ```
-string ::= "\"" (escapeSequence | [^"])+ "\""
+string ::= "\"" (escapeSequence | [^"])* "\""
 escapeSequence ::= "\\" [^]
 ```
 
@@ -109,7 +109,7 @@ string {escapeSequence [\"]}
 It seems strange, but the reason it looks like this is because the parts of the string that weren't escape sequences were also unnamed tokens, so they got culled. Since the `string` token isn't a leaf node, it doesn't display its value in the String output (don't worry, though - it's still the same!). We're going to want to define string characters as named tokens, too:
 
 ```
-string ::= "\"" (escapeSequence | strChar)+ "\""
+string ::= "\"" (escapeSequence | strChar)* "\""
 escapeSequence ::= "\\" [^]
 strChar ::= [^"]
 ```
