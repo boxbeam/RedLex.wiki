@@ -63,7 +63,7 @@ Much better! We basically have the raw data in an easy format, and now we can st
 First, we can start by defining a method that will extract the meaningful data from a given token. It has to be able to handle all of the JSON types we want to support, so let's start with integers.
 
 ```java
-    public Object parseJSON(Token token) {
+    public static Object parseJSON(Token token) {
         switch (token.getType().getName()) {
             case "integer":
                 return Integer.parseInt(token.getValue());
@@ -123,7 +123,7 @@ string {strChar [a], strChar [b], strChar [c], escapeSequence [\"], strChar [d],
 Much better! This is a bit cluttered, but we'll fix that pretty easily. All we need to do is process the escape sequences, then convert it back to its normal format. To do this, let's define a new method to specifically handle string tokens, which will replace escape sequences with their proper values:
 
 ```
-    public String processString(Token string) {
+    public static String processString(Token string) {
         for (Token esc : string.allByName(TraversalOrder.SHALLOW, "escapeSequence")) {
             String value = null;
             char c = esc.getValue().charAt(1);
