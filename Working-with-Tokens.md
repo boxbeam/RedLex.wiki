@@ -150,7 +150,7 @@ First, we get all of the children of the string token that have the name `escape
 abc"def
 ```
 
-Perfect! Since the quotation marks were string literals, they had been removed already and were not included when `joinChildren` was called. Now we can add this to our switch:
+Perfect! Since the quotation marks surrounding the string were defined as string literals and weren't named tokens, they had been removed already and were not included when `joinChildren` was called. Now we can add this to our switch:
 
 ```
     public static Object parseJSON(Token token) {
