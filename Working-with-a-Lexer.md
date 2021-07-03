@@ -17,4 +17,11 @@ Path pathToBNF = Paths.get("myFile.bnf");
 Lexer lexer = BNFParser.createLexer(pathToBNF);
 ```
 
-! WIP !
+Once instantiated, a Lexer can tokenize input strings easily:
+
+```
+String input = "123";
+Token token = lexer.tokenize(input);
+```
+
+Calling `tokenize` will, by default, attempt to consume the entire string using the tokens specified for the Lexer. If it is unable to, it will error. 
