@@ -1,0 +1,1 @@
+Welcome to the RedLex wiki! Here, you can find details on how to use RedLex.
