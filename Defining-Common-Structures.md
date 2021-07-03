@@ -54,3 +54,5 @@ list ::= "[" strings? "]"
 ```
 
 This will allow `[]` to be a valid list.
+
+To learn more, read on about [Defining JSON](https://github.com/Redempt/RedLex/wiki/Defining-JSON)
