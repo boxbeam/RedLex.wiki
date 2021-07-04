@@ -30,26 +30,25 @@ Here's what we get as output:
 list {'[ [[], sep [], (unnamed) {(unnamed) {integer {null [1]}, (unnamed) {(unnamed) {(unnamed) {', [,], sep {(unnamed) {null [ ]}}, integer {null [2]}}, (unnamed) {', [,], sep {(unnamed) {null [ ]}}, integer {null [3]}}}}}}, sep [], '] []]}
 ```
 
-Well that's not very easy to work with. The first thing you might notice is that there's a lot of unnamed tokens in here. When you define a format like this, there are a lot of tokens that you didn't explicitly define that get put in there anyways. This causes your Token tree to be deeply-nested with a lot of tokens you don't care about. There's an easy way we can fix this, using `Token#cull`.
+Well that's not very easy to work with. The first thing you might notice is that there's a lot of unnamed tokens in here. When you define a format like this, there are a lot of tokens that you didn't explicitly define that get put in there anyways. This causes your Token tree to be deeply-nested with a lot of tokens you don't care about. There's an easy way we can fix this, using Lexer culling rules.
 
-`Token#cull` recursively walks the Token tree, removing tokens that meet certain criteria in specific ways. To help reduce the clutter, let's first get rid of the unnamed tokens:
+To start with, we can set the culling rule to apply to unnamed tokens:
 
 ```java
-token.cull(TokenFilter.removeUnnamed(CullStrategy.LIFT_CHILDREN));
+lexer.setUnnamedRule(CullStrategy.LIFT_CHILDREN);
 ```
 
-`TokenFilter.removeUnnamed` creates a token filter that removes unnamed tokens using the given strategy. In this case, we're telling it to remove unnamed tokens by replacing them with their children in the parent node. Now our output looks like this:
+`Lexer#setUnnamedRule` allows us to set a rule that will say how to handle unnamed tokens. In this case, we're telling it to remove unnamed tokens by replacing them with their children in the parent node. Now our output looks like this:
 
 ```
 list {'[ [[], sep [], integer [1], ', [,], sep [ ], integer [2], ', [,], sep [ ], integer [3], sep [], '] []]}
 ```
 
-That's a lot better, but there's still a fair bit of clutter. We don't need those literals, like the commas, and we don't need the whitespace. We can remove these by applying two more filters:
+That's a lot better, but there's still a fair bit of clutter. We don't need those literals, like the commas, and we don't need the whitespace. We can remove these by applying two more rules:
 
 ```java
-token.cull(TokenFilter.removeUnnamed(CullStrategy.LIFT_CHILDREN),
-                TokenFilter.byName(CullStrategy.DELETE_ALL, "sep"),
-                TokenFilter.removeStringLiterals());
+lexer.setRetainStringLiterals(false);
+lexer.setRuleByName(CullStrategy.DELETE_ALL, "sep");
 ```
 
 Now, we are removing unnamed tokens, removing tokens named `sep`, and removing tokens which are string literals. You'll notice that string literal tokens are named by placing a single quote `'` before the contents of the literal string they match. Here's what our token tree looks like now:
