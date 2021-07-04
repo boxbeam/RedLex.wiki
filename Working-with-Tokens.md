@@ -169,4 +169,4 @@ Perfect! Since the quotation marks surrounding the string were defined as string
     }
 ```
 
-And just like that, we have a JSON parser capable of handling lists, integers, and strings. For a full implementation, see [RedLex-JSON](https://github.com/Redempt/RedLex-JSON/blob/master/src/redempt/redlexjson/RedLexJSON.java), a complete JSON parser implemented in only 58 lines of code (not counting the bnf, whitespace, or imports).
+And just like that, we have a JSON parser capable of handling lists, integers, and strings. For a full implementation, see [RedLex-JSON](https://github.com/Redempt/RedLex-JSON/blob/master/src/redempt/redlexjson/RedLexJSON.java), a complete JSON parser implemented in only 55 lines of code (not counting the bnf, whitespace, or imports).
