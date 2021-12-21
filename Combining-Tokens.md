@@ -29,6 +29,27 @@ word ::= letter*
 
 This will match any number of letters, including 0.
 
+```
+letter ::= [a-z]
+word ::= letter{,4}
+```
+
+This will match any number of letters from 0 to 4.
+
+```
+letter ::= [a-z]
+word ::= letter{1,40}
+```
+
+This will match any number of letters from 1 to 40.
+
+```
+letter ::= [a-z]
+word ::= letter{2,}
+```
+
+This will match any number of letters past two.
+
 ## Optional Tokens
 Optional tokens are tokens which will try to match if possible, but will be ignored if they are not present. It's common to want to allow whitespace, but not require it. To make a token optional, you can simply use `?`:
 
