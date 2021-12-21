@@ -29,6 +29,8 @@ word ::= letter*
 
 This will match any number of letters, including 0.
 
+You can also use a quantifier to signify exact amounts to match.
+
 ```
 letter ::= [a-z]
 word ::= letter{,4}
