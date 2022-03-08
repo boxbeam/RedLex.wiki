@@ -12,6 +12,14 @@ hello ::= "hello!"
 
 In this example, the token `hello` will match the literal text `hello!` in an input.
 
+You can also prefix a string with `i` to indicate that it is case-insensitive. Example:
+
+```
+hello ::= i"hello!"
+```
+
+This will match the literal text `hello!`, just like the previous example, but will also match `HELLO!`, `hElLo!`, and all other permutations of capitalization.
+
 ## Character Group
 A Character Group is a type of token which matches any character in a group, and can be defined similarly to regex. Example:
 
