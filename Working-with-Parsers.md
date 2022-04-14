@@ -27,6 +27,7 @@ To create a parser for this subset, we must exhaustively define rules to handle 
 
 ```java
 Parser parser = Parser.create(lexer,
+	ParserComponent.mapChildren("object", c -> c[0]),
 	ParserComponent.mapString("integer", Integer::parseInt),
 	ParserComponent.mapString("boolean", Boolean::parseBoolean),
 	ParserComponent.mapChildren("list", c -> {
@@ -37,7 +38,7 @@ Parser parser = Parser.create(lexer,
 );
 ```
 
-Here, we use `ParserComponent.mapString` to define a parser component which will handle a type by taking its String value and parsing that. We supply the function to parse, in this case `Integer.parseInt` for the `integer` token type and `Boolean.parseBoolean` for the `boolean` token type. Lastly, we use `mapChildren` for the list, since it is parsed using the results of its child objects. For this, all we need to do is convert the provided `Object[]` into a `List<Object>`, which can be done easily using `Collections.addAll`. The result is a very clean and simple parser defined using basic functions to handle each type. The Parser will automatically combine these as needed, using the provided types to parse children of the `list` token.
+Here, we use `ParserComponent.mapString` to define a parser component which will handle a type by taking its String value and parsing that. We supply the function to parse, in this case `Integer.parseInt` for the `integer` token type and `Boolean.parseBoolean` for the `boolean` token type. Lastly, we use `mapChildren` for the list, since it is parsed using the results of its child objects. For this, all we need to do is convert the provided `Object[]` into a `List<Object>`, which can be done easily using `Collections.addAll`. Likewise, the `object` token only needs to be unwrapped to the first parsed child object (there will only ever be one). The result is a very clean and simple parser defined using basic functions to handle each type. The Parser will automatically combine these as needed, using the provided types to parse children of the `list` token.
 
 Additionally, there is `ParserComponent.mapToken`, which can be used if you really do need to process the token as a whole. If you use this method or `mapString`, you don't need to define parsers for all of the sub-tokens, since these functions will parse the entire result from the given token regardless of its children.
 
